@@ -24,7 +24,8 @@ class Sequencer extends EventEmitter implements ReadableStreamInterface
         $this->invalid = $replacementCharacter;
 
         if (!$input->isReadable()) {
-            return $this->close();
+            $this->close();
+            return;
         }
 
         $this->input->on('data', array($this, 'handleData'));
