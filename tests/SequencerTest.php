@@ -254,6 +254,15 @@ class SequencerTest extends TestCase
         $this->input->emit('error', array(new \RuntimeException()));
     }
 
+    public function testEmitDataWithInvalidTypeWillForwardErrorAndClose()
+    {
+        $this->sequencer->on('data', $this->expectCallableNever());
+        $this->sequencer->on('error', $this->expectCallableOnceWith(new \UnexpectedValueException('Expected stream to emit string, but got array')));
+        $this->sequencer->on('close', $this->expectCallableOnce());
+
+        $this->input->emit('data', array(array()));
+    }
+
     public function testPipeReturnsDestStream()
     {
         $dest = $this->getMockBuilder('React\Stream\WritableStreamInterface')->getMock();
